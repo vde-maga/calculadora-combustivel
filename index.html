@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="pt">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Calculadora de Combustível</title>
+  </head>
+
+  <body>
+    <main class="container">
+      <h1>Calculadora de Combustível</h1>
+
+      <form id="form" novalidate>
+        <div class="field">
+          <label for="total">Total gasto no combustível (€)</label>
+          <input
+            id="total"
+            name="total"
+            type="text"
+            inputmode="decimal"
+            placeholder="40,00"
+            autocomplete="off"
+          />
+        </div>
+
+        <div class="field">
+          <label for="people">Pessoas no carro, incluindo o condutor</label>
+          <input
+            id="people"
+            name="people"
+            type="text"
+            inputmode="numeric"
+            placeholder="4"
+            autocomplete="off"
+          />
+        </div>
+
+        <fieldset class="field">
+          <legend>Divisão</legend>
+
+          <label>
+            <input type="radio" name="mode" value="equal" checked />
+            Todos pagam igualmente
+          </label>
+
+          <label>
+            <input type="radio" name="mode" value="driver_free" />
+            Condutor não paga
+          </label>
+
+          <label>
+            <input type="radio" name="mode" value="driver_percent" />
+            Condutor paga percentagem
+          </label>
+        </fieldset>
+
+        <div class="field" id="percent-field" hidden>
+          <label for="driver-percent">Percentagem paga pelo condutor (0-100)</label>
+          <input
+            id="driver-percent"
+            name="driver-percent"
+            type="text"
+            inputmode="numeric"
+            value="50"
+            autocomplete="off"
+          />
+        </div>
+
+        <button type="submit">Calcular</button>
+      </form>
+
+      <section id="error" role="alert" hidden></section>
+      <section id="result" aria-live="polite" hidden></section>
+    </main>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
